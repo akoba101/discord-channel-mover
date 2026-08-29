@@ -9,6 +9,8 @@
 # https://github.com/docker/awesome-compose
 services:
   server:
+    image: discord-channel-mover:intents-513
+    pull_policy: build
     build:
       context: .
     ports:
