@@ -1,16 +1,16 @@
 import os
 import discord
-from discord.ext import commands
 from dotenv import load_dotenv
 
 CATEGORY = "Help"
 
-# Default intents include guilds + guild_messages (not privileged).
-# Message Content is privileged and is not needed: we only react to
-# the fact that a message was sent, never its text.
-intents = discord.Intents.default()
+# Only non-privileged intents. Message Content / Members / Presences
+# are not required: we react to a message being sent, never its text.
+intents = discord.Intents.none()
+intents.guilds = True
+intents.guild_messages = True
 
-client = commands.Bot(command_prefix="/", intents=intents)
+client = discord.Client(intents=intents)
 
 @client.event
 async def on_ready():
