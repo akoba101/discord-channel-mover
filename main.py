@@ -5,10 +5,10 @@ from dotenv import load_dotenv
 
 CATEGORY = "Help"
 
+# Default intents include guilds + guild_messages (not privileged).
+# Message Content is privileged and is not needed: we only react to
+# the fact that a message was sent, never its text.
 intents = discord.Intents.default()
-intents.guilds = True
-intents.guild_messages = True
-intents.message_content = True
 
 client = commands.Bot(command_prefix="/", intents=intents)
 
