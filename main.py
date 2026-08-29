@@ -6,9 +6,7 @@ CATEGORY = "Help"
 
 # Only non-privileged intents. Message Content / Members / Presences
 # are not required: we react to a message being sent, never its text.
-intents = discord.Intents.none()
-intents.guilds = True
-intents.guild_messages = True
+intents = discord.Intents(guilds=True, guild_messages=True)
 
 client = discord.Client(intents=intents)
 
@@ -39,4 +37,10 @@ async def on_message(message):
 
 
 load_dotenv()
+print(
+    f"channel-mover starting discord.py={discord.__version__} "
+    f"intents={intents.value} message_content={intents.message_content} "
+    f"members={intents.members} presences={intents.presences}",
+    flush=True,
+)
 client.run(os.getenv("TOKEN"))
