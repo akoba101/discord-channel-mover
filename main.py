@@ -39,16 +39,4 @@ async def on_message(message):
 
 
 load_dotenv()
-token = (os.getenv("TOKEN") or "").strip().strip('"').strip("'")
-if not token:
-    raise SystemExit(
-        "TOKEN is missing or empty. Set TOKEN in .env or the container environment."
-    )
-
-try:
-    client.run(token)
-except discord.LoginFailure:
-    raise SystemExit(
-        "Discord rejected the bot token. Reset it under the application's "
-        "Bot tab and update TOKEN with no quotes or spaces."
-    ) from None
+client.run(os.getenv("TOKEN"))

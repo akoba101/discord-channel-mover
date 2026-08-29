@@ -13,10 +13,8 @@ services:
       context: .
     ports:
       - 8888:8000
-    env_file:
-      - .env
     environment:
-      TOKEN: ${TOKEN:?Set TOKEN in .env next to docker-compose.yml}
+      - TOKEN=${TOKEN}
     restart: unless-stopped
 
 # The commented out section below is an example of how to define a PostgreSQL
