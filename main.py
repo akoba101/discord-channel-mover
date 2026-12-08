@@ -1,8 +1,10 @@
 import os
+from pathlib import Path
 import discord
 from dotenv import load_dotenv
 
 CATEGORY = "Help"
+READY = Path("/tmp/discord-ready")
 
 # Only non-privileged intents. Message Content / Members / Presences
 # are not required: we react to a message being sent, never its text.
@@ -12,7 +14,18 @@ client = discord.Client(intents=intents)
 
 @client.event
 async def on_ready():
-    print('ArtooDB2 standing by.')
+    READY.touch()
+    print('ArtooDB2 standing by.', flush=True)
+
+
+@client.event
+async def on_resumed():
+    READY.touch()
+
+
+@client.event
+async def on_disconnect():
+    READY.unlink(missing_ok=True)
 
 
 @client.event
@@ -21,11 +34,12 @@ async def on_message(message):
         return
     
     channel = message.channel
-    category = channel.category
+
     
     if not isinstance(channel, discord.TextChannel):
         return
         
+    category = channel.category
     if category is None or category.name != CATEGORY:
         return
     
@@ -36,11 +50,13 @@ async def on_message(message):
         await channel.move(end=True)
 
 
-load_dotenv()
-print(
-    f"channel-mover starting discord.py={discord.__version__} "
-    f"intents={intents.value} message_content={intents.message_content} "
-    f"members={intents.members} presences={intents.presences}",
-    flush=True,
-)
-client.run(os.getenv("TOKEN"))
+if __name__ == "__main__":
+    READY.unlink(missing_ok=True)
+    load_dotenv()
+    print(
+        f"channel-mover starting discord.py={discord.__version__} "
+        f"intents={intents.value} message_content={intents.message_content} "
+        f"members={intents.members} presences={intents.presences}",
+        flush=True,
+    )
+    client.run(os.getenv("TOKEN"))

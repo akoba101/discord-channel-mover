@@ -42,10 +42,11 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 USER appuser
 
 # Copy the source code into the container.
-COPY . .
+COPY main.py ./
 
 # Expose the port that the application listens on.
 EXPOSE 8000
 
 # Run the application.
-CMD python main.py
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD ["python", "-c", "from pathlib import Path; import sys; sys.exit(not Path('/tmp/discord-ready').is_file())"]
+CMD ["python", "main.py"]
