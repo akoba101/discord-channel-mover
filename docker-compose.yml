@@ -1,6 +1,6 @@
 services:
   server:
-    image: discord-channel-mover:intents-513
+    image: ghcr.io/akoba101/discord-channel-mover@sha256:9154b5a2f8dc1304e5d88f3c0a37a66425bf116601c8bd72cc83fef8d2ad7af4
     restart: unless-stopped
     ports:
       - "8888:8000"
